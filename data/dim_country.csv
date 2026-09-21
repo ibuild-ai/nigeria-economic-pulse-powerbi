@@ -1,0 +1,6 @@
+country_code,country,region,currency,sort_order
+NGA,Nigeria,West Africa,Naira (NGN),1
+GHA,Ghana,West Africa,Cedi (GHS),2
+KEN,Kenya,East Africa,Shilling (KES),3
+EGY,Egypt,North Africa,Pound (EGP),4
+ZAF,South Africa,Southern Africa,Rand (ZAR),5
