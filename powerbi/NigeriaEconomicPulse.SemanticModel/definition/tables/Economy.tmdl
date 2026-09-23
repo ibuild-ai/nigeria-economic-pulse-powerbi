@@ -1,0 +1,285 @@
+table Economy
+	lineageTag: a3bec21c-fa82-437b-9b9d-800b64c639a0
+
+	measure 'Inflation %' = DIVIDE(AVERAGE(Economy[inflation_pct]), 100)
+		formatString: 0.0%
+		displayFolder: Indicators
+		lineageTag: 8438957e-5475-4a2f-933d-756660548384
+
+	measure 'GDP Growth %' = DIVIDE(AVERAGE(Economy[gdp_growth_pct]), 100)
+		formatString: +0.0%;-0.0%
+		displayFolder: Indicators
+		lineageTag: 17511df6-9b48-4c8f-9d66-b827e9ce4762
+
+	measure 'GDP per Capita (US$)' = AVERAGE(Economy[gdp_per_capita_usd])
+		formatString: $#,0
+		displayFolder: Indicators
+		lineageTag: d7175af5-489e-4720-9b3c-47ad5e5cad74
+
+	measure 'GDP (US$ bn)' = SUM(Economy[gdp_usd_bn])
+		formatString: $#,0bn
+		displayFolder: Indicators
+		lineageTag: ce90d664-887f-40b9-aebf-970c61fb89e8
+
+	measure 'Electricity Access %' = DIVIDE(AVERAGE(Economy[electricity_access_pct]), 100)
+		formatString: 0.0%
+		displayFolder: Indicators
+		lineageTag: dffbc014-cd2c-45fd-95c0-36690285216a
+
+	measure 'Unemployment %' = DIVIDE(AVERAGE(Economy[unemployment_pct]), 100)
+		formatString: 0.0%
+		displayFolder: Indicators
+		lineageTag: 42cebd1b-2ad2-4a43-b692-116094d6bd63
+
+	measure 'Remittances (US$ bn)' = SUM(Economy[remittances_usd_bn])
+		formatString: $#,0.0bn
+		displayFolder: Indicators
+		lineageTag: 8fbcbe96-231b-44c3-b6f5-a71ea2d8e3cb
+
+	measure 'Reserves (US$ bn)' = SUM(Economy[reserves_usd_bn])
+		formatString: $#,0.0bn
+		displayFolder: Indicators
+		lineageTag: 5300db7f-032a-45b4-8297-eda066f9f1a0
+
+	measure 'Current Account % GDP' = DIVIDE(AVERAGE(Economy[current_account_pct_gdp]), 100)
+		formatString: +0.0%;-0.0%
+		displayFolder: Indicators
+		lineageTag: 3af503d2-b51a-4d03-bd94-dcafa7af8a69
+
+	measure 'Local Currency per US$' = AVERAGE(Economy[lcu_per_usd])
+		formatString: #,0.0
+		displayFolder: Indicators
+		lineageTag: 23049aac-a4a4-439c-82e0-64fe5eeb9d7c
+
+	measure 'Currency Value vs 2015' =
+			VAR base = CALCULATE(AVERAGE(Economy[lcu_per_usd]), Years[year] = 2015)
+			VAR now = AVERAGE(Economy[lcu_per_usd])
+			RETURN DIVIDE(base, now) - 1
+		formatString: +0%;-0%
+		displayFolder: Indicators
+		lineageTag: 3c8cdab1-296c-4e4b-b7d0-e81e8703ffcb
+
+	measure 'Price Level vs 2015' =
+			VAR base = CALCULATE(AVERAGE(Economy[cpi_2010_100]), Years[year] = 2015)
+			RETURN DIVIDE(AVERAGE(Economy[cpi_2010_100]), base)
+		formatString: 0.0x
+		displayFolder: Indicators
+		lineageTag: 37e004a5-8e61-4a1a-a219-6d9ddb8047b7
+
+	measure 'Selected Year' = MAX(Years[year])
+		formatString: 0
+		displayFolder: Nigeria
+		lineageTag: 436d63d0-c149-427a-b1d6-095095eca812
+
+	measure 'NG Inflation' =
+			VAR y = MAX(Years[year])
+			RETURN CALCULATE([Inflation %], Countries[country_code] = "NGA", Years[year] = y, REMOVEFILTERS(Countries))
+		formatString: 0.0%
+		displayFolder: Nigeria
+		lineageTag: 5761b431-0257-4e2f-9435-7c61549ffbb2
+
+	measure 'NG Naira per US$' =
+			VAR y = MAX(Years[year])
+			RETURN CALCULATE([Local Currency per US$], Countries[country_code] = "NGA", Years[year] = y, REMOVEFILTERS(Countries))
+		formatString: ₦#,0
+		displayFolder: Nigeria
+		lineageTag: 516bee0a-9c3a-4180-99c8-f603dbc87a82
+
+	measure 'NG GDP Growth' =
+			VAR y = MAX(Years[year])
+			RETURN CALCULATE([GDP Growth %], Countries[country_code] = "NGA", Years[year] = y, REMOVEFILTERS(Countries))
+		formatString: +0.0%;-0.0%
+		displayFolder: Nigeria
+		lineageTag: 9f1efed4-e883-4b4d-b2c1-2bad515c5439
+
+	measure 'NG GDP per Capita' =
+			VAR y = MAX(Years[year])
+			RETURN CALCULATE([GDP per Capita (US$)], Countries[country_code] = "NGA", Years[year] = y, REMOVEFILTERS(Countries))
+		formatString: $#,0
+		displayFolder: Nigeria
+		lineageTag: d54439b1-9d1f-45a3-bc2e-c681f8d40641
+
+	measure 'NG Electricity Access' =
+			VAR y = MAX(Years[year])
+			VAR lastYear = CALCULATE(MAX(Economy[year]), Countries[country_code] = "NGA", Years[year] <= y, NOT ISBLANK(Economy[electricity_access_pct]), REMOVEFILTERS(Countries), REMOVEFILTERS(Years))
+			RETURN CALCULATE([Electricity Access %], Countries[country_code] = "NGA", Years[year] = lastYear, REMOVEFILTERS(Countries), REMOVEFILTERS(Years))
+		formatString: 0.0%
+		displayFolder: Nigeria
+		lineageTag: d2ce5ef1-b649-425e-aef1-b75d62ac136a
+
+	measure 'NG Naira Value vs 2015' =
+			VAR y = MAX(Years[year])
+			RETURN CALCULATE([Currency Value vs 2015], Countries[country_code] = "NGA", Years[year] = y, REMOVEFILTERS(Countries))
+		formatString: +0%;-0%
+		displayFolder: Nigeria
+		lineageTag: 156ce4ea-8e92-40af-a405-9d69116aa8c9
+
+	measure 'Nigeria Inflation Series' = CALCULATE([Inflation %], Countries[country_code] = "NGA", REMOVEFILTERS(Countries))
+		formatString: 0.0%
+		displayFolder: Nigeria
+		lineageTag: 31d7cadc-39d5-4917-a019-bed23cc637b0
+
+	measure 'Nigeria Naira per US$ Series' = CALCULATE([Local Currency per US$], Countries[country_code] = "NGA", REMOVEFILTERS(Countries))
+		formatString: ₦#,0
+		displayFolder: Nigeria
+		lineageTag: e66534c0-e5f8-45ce-9e3a-5368dfc1b67a
+
+	measure 'Nigeria GDP Growth Series' = CALCULATE([GDP Growth %], Countries[country_code] = "NGA", REMOVEFILTERS(Countries))
+		formatString: +0.0%;-0.0%
+		displayFolder: Nigeria
+		lineageTag: f75d549b-5866-4365-aaae-88c6b565d5d7
+
+	measure 'Nigeria Reserves Series' = CALCULATE([Reserves (US$ bn)], Countries[country_code] = "NGA", REMOVEFILTERS(Countries))
+		formatString: $#,0.0bn
+		displayFolder: Nigeria
+		lineageTag: 68b2a72b-cda8-422c-ac01-2af63a1e843f
+
+	measure 'Nigeria Remittances Series' = CALCULATE([Remittances (US$ bn)], Countries[country_code] = "NGA", REMOVEFILTERS(Countries))
+		formatString: $#,0.0bn
+		displayFolder: Nigeria
+		lineageTag: 7b97e5f3-8228-489d-ae6f-2c93748ac0c6
+
+	measure 'Nigeria GDP per Capita Series' = CALCULATE([GDP per Capita (US$)], Countries[country_code] = "NGA", REMOVEFILTERS(Countries))
+		formatString: $#,0
+		displayFolder: Nigeria
+		lineageTag: 7de6df99-63cf-49a3-a570-e7bee91d837d
+
+	column country_code
+		dataType: string
+		isHidden
+		lineageTag: 46991bfa-9681-447a-8868-d3e59a33457c
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3b91d541-da43-487d-9836-0cf0bd04d98d
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column inflation_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 13f40845-4ba4-4b77-a836-6431d5ccb0fc
+		summarizeBy: none
+		sourceColumn: inflation_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column lcu_per_usd
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 17c30b22-8005-4be8-af35-827f4558035e
+		summarizeBy: none
+		sourceColumn: lcu_per_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column gdp_growth_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: c607d608-185a-4130-a5e2-e04cbae90c50
+		summarizeBy: none
+		sourceColumn: gdp_growth_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column gdp_usd_bn
+		dataType: double
+		formatString: #,0.0
+		lineageTag: d20153a0-cd3f-4be9-a50c-ab7d4b8f607a
+		summarizeBy: none
+		sourceColumn: gdp_usd_bn
+
+		annotation SummarizationSetBy = Automatic
+
+	column gdp_per_capita_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: 1d5df666-4c6a-43a4-9a37-1d5292df5843
+		summarizeBy: none
+		sourceColumn: gdp_per_capita_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column electricity_access_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 6cb05b98-3839-47d2-ae53-62474c22b444
+		summarizeBy: none
+		sourceColumn: electricity_access_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column unemployment_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8c286c82-7800-49c2-8945-06f73b882d68
+		summarizeBy: none
+		sourceColumn: unemployment_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column remittances_usd_bn
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 6550de6b-d437-4eab-971b-8f01a2ba6bbb
+		summarizeBy: none
+		sourceColumn: remittances_usd_bn
+
+		annotation SummarizationSetBy = Automatic
+
+	column reserves_usd_bn
+		dataType: double
+		formatString: #,0.0
+		lineageTag: f58a4bd2-e7e4-4221-9fad-e29a2934f69d
+		summarizeBy: none
+		sourceColumn: reserves_usd_bn
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_account_pct_gdp
+		dataType: double
+		formatString: 0.0
+		lineageTag: 724d5d80-461a-4105-8744-8c0e4add70a6
+		summarizeBy: none
+		sourceColumn: current_account_pct_gdp
+
+		annotation SummarizationSetBy = Automatic
+
+	column population_m
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 75f62a29-a2ad-431b-ba1e-d12dc085cdb7
+		summarizeBy: none
+		sourceColumn: population_m
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpi_2010_100
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 35cff0d4-b95c-4849-ac40-d5585598b9ad
+		summarizeBy: none
+		sourceColumn: cpi_2010_100
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Economy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_economy.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Promoted, {"country_code", "year", "inflation_pct", "lcu_per_usd", "gdp_growth_pct", "gdp_usd_bn", "gdp_per_capita_usd", "electricity_access_pct", "unemployment_pct", "remittances_usd_bn", "reserves_usd_bn", "current_account_pct_gdp", "population_m", "cpi_2010_100"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"country_code", type text}, {"year", Int64.Type}, {"inflation_pct", type number}, {"lcu_per_usd", type number}, {"gdp_growth_pct", type number}, {"gdp_usd_bn", type number}, {"gdp_per_capita_usd", type number}, {"electricity_access_pct", type number}, {"unemployment_pct", type number}, {"remittances_usd_bn", type number}, {"reserves_usd_bn", type number}, {"current_account_pct_gdp", type number}, {"population_m", type number}, {"cpi_2010_100", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

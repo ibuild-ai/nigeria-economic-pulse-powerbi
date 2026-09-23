@@ -1,0 +1,225 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "page02_peers_v02",
+  "position": {
+    "x": 24,
+    "y": 92,
+    "z": 2000,
+    "width": 1232,
+    "height": 220,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Countries"
+                    }
+                  },
+                  "Property": "country"
+                }
+              },
+              "queryRef": "Countries.country",
+              "nativeQueryRef": "country",
+              "displayName": "Country"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Countries"
+                    }
+                  },
+                  "Property": "currency"
+                }
+              },
+              "queryRef": "Countries.currency",
+              "nativeQueryRef": "currency",
+              "displayName": "Currency"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Economy"
+                    }
+                  },
+                  "Property": "Inflation %"
+                }
+              },
+              "queryRef": "Economy.Inflation %",
+              "nativeQueryRef": "Inflation %",
+              "displayName": "Inflation"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Economy"
+                    }
+                  },
+                  "Property": "GDP Growth %"
+                }
+              },
+              "queryRef": "Economy.GDP Growth %",
+              "nativeQueryRef": "GDP Growth %",
+              "displayName": "GDP growth"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Economy"
+                    }
+                  },
+                  "Property": "GDP per Capita (US$)"
+                }
+              },
+              "queryRef": "Economy.GDP per Capita (US$)",
+              "nativeQueryRef": "GDP per Capita (US$)",
+              "displayName": "GDP per person"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Economy"
+                    }
+                  },
+                  "Property": "Currency Value vs 2015"
+                }
+              },
+              "queryRef": "Economy.Currency Value vs 2015",
+              "nativeQueryRef": "Currency Value vs 2015",
+              "displayName": "Currency value vs 2015"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Economy"
+                    }
+                  },
+                  "Property": "Unemployment %"
+                }
+              },
+              "queryRef": "Economy.Unemployment %",
+              "nativeQueryRef": "Unemployment %",
+              "displayName": "Unemployment"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Economy"
+                    }
+                  },
+                  "Property": "Reserves (US$ bn)"
+                }
+              },
+              "queryRef": "Economy.Reserves (US$ bn)",
+              "nativeQueryRef": "Reserves (US$ bn)",
+              "displayName": "Reserves"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Economy"
+                    }
+                  },
+                  "Property": "Current Account % GDP"
+                }
+              },
+              "queryRef": "Economy.Current Account % GDP",
+              "nativeQueryRef": "Current Account % GDP",
+              "displayName": "Current account"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scorecard for the selected year'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E4E7EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

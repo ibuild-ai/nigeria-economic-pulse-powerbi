@@ -1,0 +1,7 @@
+relationship 202da46c-ee70-44b8-b31b-77b524a6fac8
+	fromColumn: Economy.country_code
+	toColumn: Countries.country_code
+
+relationship 2d4e0938-b049-42ea-882f-e2c9d7da54d2
+	fromColumn: Economy.year
+	toColumn: Years.year

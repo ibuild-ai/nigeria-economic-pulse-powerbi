@@ -1,0 +1,59 @@
+table Countries
+	lineageTag: bdd92382-1ffd-4b68-b143-673c89a6cbd9
+
+	column country_code
+		dataType: string
+		isKey
+		isHidden
+		lineageTag: 9a089795-fc6f-4463-8ec8-493c33723da9
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 21522fac-fea7-44f4-9950-a2dc943bc5dc
+		summarizeBy: none
+		sourceColumn: country
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 0aad08e5-6fbb-407d-a84a-c15b07ba6515
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency
+		dataType: string
+		lineageTag: b8fc0c9c-ea31-4070-abad-2cc07ae82859
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		isHidden
+		lineageTag: 91119e41-6aae-401d-b92e-a18b6813d9e4
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Countries = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_country.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Promoted, {"country_code", "country", "region", "currency", "sort_order"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"country_code", type text}, {"country", type text}, {"region", type text}, {"currency", type text}, {"sort_order", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
