@@ -4,7 +4,7 @@
 
 ![Nigeria at a glance](images/economy-overview.png)
 
-📄 [Report pages as PDF](images/NigeriaEconomicPulse.pdf) · 🗂️ [Power BI project (open `powerbi/NigeriaEconomicPulse.pbip` in Power BI Desktop)](powerbi/)
+📊 [Download the Power BI file (.pbix)](powerbi/NigeriaEconomicPulse.pbix) · 📄 [Report pages as PDF](images/NigeriaEconomicPulse.pdf) · 🗂️ [Power BI project source (PBIP)](powerbi/)
 
 ## Key findings
 
