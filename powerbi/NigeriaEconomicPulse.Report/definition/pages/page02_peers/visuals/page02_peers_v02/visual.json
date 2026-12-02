@@ -53,11 +53,11 @@
                       "Entity": "Economy"
                     }
                   },
-                  "Property": "Inflation %"
+                  "Property": "Inflation % (Selected Year)"
                 }
               },
-              "queryRef": "Economy.Inflation %",
-              "nativeQueryRef": "Inflation %",
+              "queryRef": "Economy.Inflation % (Selected Year)",
+              "nativeQueryRef": "Inflation % (Selected Year)",
               "displayName": "Inflation"
             },
             {
@@ -68,11 +68,11 @@
                       "Entity": "Economy"
                     }
                   },
-                  "Property": "GDP Growth %"
+                  "Property": "GDP Growth % (Selected Year)"
                 }
               },
-              "queryRef": "Economy.GDP Growth %",
-              "nativeQueryRef": "GDP Growth %",
+              "queryRef": "Economy.GDP Growth % (Selected Year)",
+              "nativeQueryRef": "GDP Growth % (Selected Year)",
               "displayName": "GDP growth"
             },
             {
@@ -83,11 +83,11 @@
                       "Entity": "Economy"
                     }
                   },
-                  "Property": "GDP per Capita (US$)"
+                  "Property": "GDP per Capita (US$) (Selected Year)"
                 }
               },
-              "queryRef": "Economy.GDP per Capita (US$)",
-              "nativeQueryRef": "GDP per Capita (US$)",
+              "queryRef": "Economy.GDP per Capita (US$) (Selected Year)",
+              "nativeQueryRef": "GDP per Capita (US$) (Selected Year)",
               "displayName": "GDP per person"
             },
             {
@@ -98,11 +98,11 @@
                       "Entity": "Economy"
                     }
                   },
-                  "Property": "Currency Value vs 2015"
+                  "Property": "Currency Value vs 2015 (Selected Year)"
                 }
               },
-              "queryRef": "Economy.Currency Value vs 2015",
-              "nativeQueryRef": "Currency Value vs 2015",
+              "queryRef": "Economy.Currency Value vs 2015 (Selected Year)",
+              "nativeQueryRef": "Currency Value vs 2015 (Selected Year)",
               "displayName": "Currency value vs 2015"
             },
             {
@@ -113,11 +113,11 @@
                       "Entity": "Economy"
                     }
                   },
-                  "Property": "Unemployment %"
+                  "Property": "Unemployment % (Selected Year)"
                 }
               },
-              "queryRef": "Economy.Unemployment %",
-              "nativeQueryRef": "Unemployment %",
+              "queryRef": "Economy.Unemployment % (Selected Year)",
+              "nativeQueryRef": "Unemployment % (Selected Year)",
               "displayName": "Unemployment"
             },
             {
@@ -128,11 +128,11 @@
                       "Entity": "Economy"
                     }
                   },
-                  "Property": "Reserves (US$ bn)"
+                  "Property": "Reserves (US$ bn) (Selected Year)"
                 }
               },
-              "queryRef": "Economy.Reserves (US$ bn)",
-              "nativeQueryRef": "Reserves (US$ bn)",
+              "queryRef": "Economy.Reserves (US$ bn) (Selected Year)",
+              "nativeQueryRef": "Reserves (US$ bn) (Selected Year)",
               "displayName": "Reserves"
             },
             {
@@ -143,16 +143,31 @@
                       "Entity": "Economy"
                     }
                   },
-                  "Property": "Current Account % GDP"
+                  "Property": "Current Account % GDP (Selected Year)"
                 }
               },
-              "queryRef": "Economy.Current Account % GDP",
-              "nativeQueryRef": "Current Account % GDP",
+              "queryRef": "Economy.Current Account % GDP (Selected Year)",
+              "nativeQueryRef": "Current Account % GDP (Selected Year)",
               "displayName": "Current account"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
@@ -169,7 +184,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Scorecard for the selected year'"
+                  "Value": "'Scorecard for the selected year (latest year if none selected)'"
                 }
               }
             }

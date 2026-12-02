@@ -1,5 +1,5 @@
 expression DataFolder = "C:\Users\USER\Downloads\data projects\portfolio\nigeria-economic-pulse-powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: 255ed1e6-17b8-4b65-b5ae-39e016ade744
+	lineageTag: e6932fef-dd6b-4352-9fb7-5d41d3e06b4c
 
 	annotation PBI_ResultType = Text
 

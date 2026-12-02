@@ -1,55 +1,55 @@
 table Economy
-	lineageTag: a3bec21c-fa82-437b-9b9d-800b64c639a0
+	lineageTag: 775a0a66-62b9-439d-9f92-8e3d9113087a
 
 	measure 'Inflation %' = DIVIDE(AVERAGE(Economy[inflation_pct]), 100)
 		formatString: 0.0%
 		displayFolder: Indicators
-		lineageTag: 8438957e-5475-4a2f-933d-756660548384
+		lineageTag: 47f6ee4c-c015-4eb5-b8b4-f72f121cbaeb
 
 	measure 'GDP Growth %' = DIVIDE(AVERAGE(Economy[gdp_growth_pct]), 100)
 		formatString: +0.0%;-0.0%
 		displayFolder: Indicators
-		lineageTag: 17511df6-9b48-4c8f-9d66-b827e9ce4762
+		lineageTag: 3d1ef071-18e0-4c21-b34a-836cde20f8a6
 
 	measure 'GDP per Capita (US$)' = AVERAGE(Economy[gdp_per_capita_usd])
 		formatString: $#,0
 		displayFolder: Indicators
-		lineageTag: d7175af5-489e-4720-9b3c-47ad5e5cad74
+		lineageTag: 981e7ca4-2ffb-4191-a3cf-ccbd3d91d8a1
 
 	measure 'GDP (US$ bn)' = SUM(Economy[gdp_usd_bn])
 		formatString: $#,0bn
 		displayFolder: Indicators
-		lineageTag: ce90d664-887f-40b9-aebf-970c61fb89e8
+		lineageTag: 34a780f8-4ad0-4202-bf45-1cd8af0e7445
 
 	measure 'Electricity Access %' = DIVIDE(AVERAGE(Economy[electricity_access_pct]), 100)
 		formatString: 0.0%
 		displayFolder: Indicators
-		lineageTag: dffbc014-cd2c-45fd-95c0-36690285216a
+		lineageTag: fbb95140-6a26-4772-9758-f8cdc702a18b
 
 	measure 'Unemployment %' = DIVIDE(AVERAGE(Economy[unemployment_pct]), 100)
 		formatString: 0.0%
 		displayFolder: Indicators
-		lineageTag: 42cebd1b-2ad2-4a43-b692-116094d6bd63
+		lineageTag: 4a0b3ef9-0b02-4e1c-8e78-0807933669cb
 
 	measure 'Remittances (US$ bn)' = SUM(Economy[remittances_usd_bn])
 		formatString: $#,0.0bn
 		displayFolder: Indicators
-		lineageTag: 8fbcbe96-231b-44c3-b6f5-a71ea2d8e3cb
+		lineageTag: 10a348ce-4543-4510-a13b-b1c3ff0a6b2e
 
 	measure 'Reserves (US$ bn)' = SUM(Economy[reserves_usd_bn])
 		formatString: $#,0.0bn
 		displayFolder: Indicators
-		lineageTag: 5300db7f-032a-45b4-8297-eda066f9f1a0
+		lineageTag: 15371c4d-e140-4639-8e41-03590f178991
 
 	measure 'Current Account % GDP' = DIVIDE(AVERAGE(Economy[current_account_pct_gdp]), 100)
 		formatString: +0.0%;-0.0%
 		displayFolder: Indicators
-		lineageTag: 3af503d2-b51a-4d03-bd94-dcafa7af8a69
+		lineageTag: 5950ab40-10d6-4d25-a603-09b819862ae7
 
 	measure 'Local Currency per US$' = AVERAGE(Economy[lcu_per_usd])
 		formatString: #,0.0
 		displayFolder: Indicators
-		lineageTag: 23049aac-a4a4-439c-82e0-64fe5eeb9d7c
+		lineageTag: 19622ade-14ac-4fad-a8f0-2b0e3110f4df
 
 	measure 'Currency Value vs 2015' =
 			VAR base = CALCULATE(AVERAGE(Economy[lcu_per_usd]), Years[year] = 2015)
@@ -57,47 +57,47 @@ table Economy
 			RETURN DIVIDE(base, now) - 1
 		formatString: +0%;-0%
 		displayFolder: Indicators
-		lineageTag: 3c8cdab1-296c-4e4b-b7d0-e81e8703ffcb
+		lineageTag: e132aa41-f41d-4181-a2a8-0fdc580fc377
 
 	measure 'Price Level vs 2015' =
 			VAR base = CALCULATE(AVERAGE(Economy[cpi_2010_100]), Years[year] = 2015)
 			RETURN DIVIDE(AVERAGE(Economy[cpi_2010_100]), base)
 		formatString: 0.0x
 		displayFolder: Indicators
-		lineageTag: 37e004a5-8e61-4a1a-a219-6d9ddb8047b7
+		lineageTag: 683e20c1-3740-427d-a2c8-ff6d3267b75b
 
 	measure 'Selected Year' = MAX(Years[year])
 		formatString: 0
 		displayFolder: Nigeria
-		lineageTag: 436d63d0-c149-427a-b1d6-095095eca812
+		lineageTag: c1ab0170-6b4c-4180-ab83-054b2f26639f
 
 	measure 'NG Inflation' =
 			VAR y = MAX(Years[year])
 			RETURN CALCULATE([Inflation %], Countries[country_code] = "NGA", Years[year] = y, REMOVEFILTERS(Countries))
 		formatString: 0.0%
 		displayFolder: Nigeria
-		lineageTag: 5761b431-0257-4e2f-9435-7c61549ffbb2
+		lineageTag: d6d79bfa-b417-46f1-9661-c1ac48ec573b
 
 	measure 'NG Naira per US$' =
 			VAR y = MAX(Years[year])
 			RETURN CALCULATE([Local Currency per US$], Countries[country_code] = "NGA", Years[year] = y, REMOVEFILTERS(Countries))
 		formatString: ₦#,0
 		displayFolder: Nigeria
-		lineageTag: 516bee0a-9c3a-4180-99c8-f603dbc87a82
+		lineageTag: 80817264-8afb-4f8f-8e1c-c929afbebfcf
 
 	measure 'NG GDP Growth' =
 			VAR y = MAX(Years[year])
 			RETURN CALCULATE([GDP Growth %], Countries[country_code] = "NGA", Years[year] = y, REMOVEFILTERS(Countries))
 		formatString: +0.0%;-0.0%
 		displayFolder: Nigeria
-		lineageTag: 9f1efed4-e883-4b4d-b2c1-2bad515c5439
+		lineageTag: e270b062-2a89-47d5-8640-610ea36c718e
 
 	measure 'NG GDP per Capita' =
 			VAR y = MAX(Years[year])
 			RETURN CALCULATE([GDP per Capita (US$)], Countries[country_code] = "NGA", Years[year] = y, REMOVEFILTERS(Countries))
 		formatString: $#,0
 		displayFolder: Nigeria
-		lineageTag: d54439b1-9d1f-45a3-bc2e-c681f8d40641
+		lineageTag: 37f2a263-5981-46b5-937a-6213780b542b
 
 	measure 'NG Electricity Access' =
 			VAR y = MAX(Years[year])
@@ -105,49 +105,98 @@ table Economy
 			RETURN CALCULATE([Electricity Access %], Countries[country_code] = "NGA", Years[year] = lastYear, REMOVEFILTERS(Countries), REMOVEFILTERS(Years))
 		formatString: 0.0%
 		displayFolder: Nigeria
-		lineageTag: d2ce5ef1-b649-425e-aef1-b75d62ac136a
+		lineageTag: adbcd98e-7e43-4c10-8a6a-a082dad248f3
 
 	measure 'NG Naira Value vs 2015' =
 			VAR y = MAX(Years[year])
 			RETURN CALCULATE([Currency Value vs 2015], Countries[country_code] = "NGA", Years[year] = y, REMOVEFILTERS(Countries))
 		formatString: +0%;-0%
 		displayFolder: Nigeria
-		lineageTag: 156ce4ea-8e92-40af-a405-9d69116aa8c9
+		lineageTag: 4765275b-e315-445d-9e92-028c2041cf79
 
 	measure 'Nigeria Inflation Series' = CALCULATE([Inflation %], Countries[country_code] = "NGA", REMOVEFILTERS(Countries))
 		formatString: 0.0%
 		displayFolder: Nigeria
-		lineageTag: 31d7cadc-39d5-4917-a019-bed23cc637b0
+		lineageTag: 596e1dbe-a9fd-48b3-b36e-c5b1f1eb462e
 
 	measure 'Nigeria Naira per US$ Series' = CALCULATE([Local Currency per US$], Countries[country_code] = "NGA", REMOVEFILTERS(Countries))
 		formatString: ₦#,0
 		displayFolder: Nigeria
-		lineageTag: e66534c0-e5f8-45ce-9e3a-5368dfc1b67a
+		lineageTag: 5a35e173-a2b3-494a-89a4-17dd200f3b8c
 
 	measure 'Nigeria GDP Growth Series' = CALCULATE([GDP Growth %], Countries[country_code] = "NGA", REMOVEFILTERS(Countries))
 		formatString: +0.0%;-0.0%
 		displayFolder: Nigeria
-		lineageTag: f75d549b-5866-4365-aaae-88c6b565d5d7
+		lineageTag: 9a525dd9-0feb-45e4-ad1b-d7674d576dc6
 
 	measure 'Nigeria Reserves Series' = CALCULATE([Reserves (US$ bn)], Countries[country_code] = "NGA", REMOVEFILTERS(Countries))
 		formatString: $#,0.0bn
 		displayFolder: Nigeria
-		lineageTag: 68b2a72b-cda8-422c-ac01-2af63a1e843f
+		lineageTag: 33664ddc-9684-4ab1-915b-aad310103ea9
 
 	measure 'Nigeria Remittances Series' = CALCULATE([Remittances (US$ bn)], Countries[country_code] = "NGA", REMOVEFILTERS(Countries))
 		formatString: $#,0.0bn
 		displayFolder: Nigeria
-		lineageTag: 7b97e5f3-8228-489d-ae6f-2c93748ac0c6
+		lineageTag: 77226a67-198f-4a2b-8c3c-6fd31958a53a
+
+	measure 'Inflation % (Selected Year)' =
+			VAR y = MAX(Years[year])
+			RETURN CALCULATE([Inflation %], Years[year] = y)
+		formatString: 0.0%
+		displayFolder: Selected year
+		lineageTag: 152dea97-f50d-48b0-9f7e-771f4289bbeb
+
+	measure 'GDP Growth % (Selected Year)' =
+			VAR y = MAX(Years[year])
+			RETURN CALCULATE([GDP Growth %], Years[year] = y)
+		formatString: +0.0%;-0.0%
+		displayFolder: Selected year
+		lineageTag: 238c093c-7da5-4d16-b6cf-0435219b1eae
+
+	measure 'GDP per Capita (US$) (Selected Year)' =
+			VAR y = MAX(Years[year])
+			RETURN CALCULATE([GDP per Capita (US$)], Years[year] = y)
+		formatString: $#,0
+		displayFolder: Selected year
+		lineageTag: 76ab8b03-e65b-4bde-8fec-c641b6393128
+
+	measure 'Currency Value vs 2015 (Selected Year)' =
+			VAR y = MAX(Years[year])
+			RETURN CALCULATE([Currency Value vs 2015], Years[year] = y)
+		formatString: +0%;-0%
+		displayFolder: Selected year
+		lineageTag: f24a04c9-7983-4b26-8234-ad542bae60f2
+
+	measure 'Unemployment % (Selected Year)' =
+			VAR y = MAX(Years[year])
+			RETURN CALCULATE([Unemployment %], Years[year] = y)
+		formatString: 0.0%
+		displayFolder: Selected year
+		lineageTag: 74a5b31e-aa55-4a53-8094-226103afa560
+
+	measure 'Reserves (US$ bn) (Selected Year)' =
+			VAR y = MAX(Years[year])
+			RETURN CALCULATE([Reserves (US$ bn)], Years[year] = y)
+		formatString: $#,0.0bn
+		displayFolder: Selected year
+		lineageTag: 690b1efb-9fe6-419a-a80c-843a5678b271
+
+	measure 'Current Account % GDP (Selected Year)' =
+			VAR y = MAX(Years[year])
+			RETURN CALCULATE([Current Account % GDP], Years[year] = y)
+		formatString: +0.0%;-0.0%
+		displayFolder: Selected year
+		lineageTag: f3942178-2fae-4585-9087-1aa00065f0c7
 
 	measure 'Nigeria GDP per Capita Series' = CALCULATE([GDP per Capita (US$)], Countries[country_code] = "NGA", REMOVEFILTERS(Countries))
 		formatString: $#,0
 		displayFolder: Nigeria
-		lineageTag: 7de6df99-63cf-49a3-a570-e7bee91d837d
+		lineageTag: 4b49651d-84c1-4664-947f-e6f555129980
 
 	column country_code
 		dataType: string
 		isHidden
-		lineageTag: 46991bfa-9681-447a-8868-d3e59a33457c
+		lineageTag: 34eba6a6-e7f6-4a8d-b9ac-e5a6ba612a57
 		summarizeBy: none
 		sourceColumn: country_code
 
@@ -157,7 +206,7 @@ table Economy
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: 3b91d541-da43-487d-9836-0cf0bd04d98d
+		lineageTag: 8b6df534-9a5f-495f-bc5e-0443941f7c86
 		summarizeBy: none
 		sourceColumn: year
 
@@ -166,7 +215,7 @@ table Economy
 	column inflation_pct
 		dataType: double
 		formatString: 0.0
-		lineageTag: 13f40845-4ba4-4b77-a836-6431d5ccb0fc
+		lineageTag: 206b70d2-ded2-4738-b589-2df477873ace
 		summarizeBy: none
 		sourceColumn: inflation_pct
 
@@ -175,7 +224,7 @@ table Economy
 	column lcu_per_usd
 		dataType: double
 		formatString: #,0.0
-		lineageTag: 17c30b22-8005-4be8-af35-827f4558035e
+		lineageTag: 1df99b98-badf-49fb-ade3-f65ad60b4eaa
 		summarizeBy: none
 		sourceColumn: lcu_per_usd
 
@@ -184,7 +233,7 @@ table Economy
 	column gdp_growth_pct
 		dataType: double
 		formatString: 0.0
-		lineageTag: c607d608-185a-4130-a5e2-e04cbae90c50
+		lineageTag: a97c0bd4-8b1a-4530-836d-69a907ad37e7
 		summarizeBy: none
 		sourceColumn: gdp_growth_pct
 
@@ -193,7 +242,7 @@ table Economy
 	column gdp_usd_bn
 		dataType: double
 		formatString: #,0.0
-		lineageTag: d20153a0-cd3f-4be9-a50c-ab7d4b8f607a
+		lineageTag: ea74bdba-6594-4c97-8594-249a1c9f705a
 		summarizeBy: none
 		sourceColumn: gdp_usd_bn
 
@@ -202,7 +251,7 @@ table Economy
 	column gdp_per_capita_usd
 		dataType: double
 		formatString: #,0
-		lineageTag: 1d5df666-4c6a-43a4-9a37-1d5292df5843
+		lineageTag: 803764aa-1de8-4a0f-8e42-aa572f525018
 		summarizeBy: none
 		sourceColumn: gdp_per_capita_usd
 
@@ -211,7 +260,7 @@ table Economy
 	column electricity_access_pct
 		dataType: double
 		formatString: 0.0
-		lineageTag: 6cb05b98-3839-47d2-ae53-62474c22b444
+		lineageTag: 5c6ed7a2-cb73-4e19-a362-6ce29b702351
 		summarizeBy: none
 		sourceColumn: electricity_access_pct
 
@@ -220,7 +269,7 @@ table Economy
 	column unemployment_pct
 		dataType: double
 		formatString: 0.0
-		lineageTag: 8c286c82-7800-49c2-8945-06f73b882d68
+		lineageTag: 28751eb9-f65e-47d0-a8af-1e0fadb26aea
 		summarizeBy: none
 		sourceColumn: unemployment_pct
 
@@ -229,7 +278,7 @@ table Economy
 	column remittances_usd_bn
 		dataType: double
 		formatString: #,0.0
-		lineageTag: 6550de6b-d437-4eab-971b-8f01a2ba6bbb
+		lineageTag: dcd9e692-b51e-45d3-a562-074e3f6190cf
 		summarizeBy: none
 		sourceColumn: remittances_usd_bn
 
@@ -238,7 +287,7 @@ table Economy
 	column reserves_usd_bn
 		dataType: double
 		formatString: #,0.0
-		lineageTag: f58a4bd2-e7e4-4221-9fad-e29a2934f69d
+		lineageTag: a4af88fc-4417-445e-86bf-271f0ad2ff66
 		summarizeBy: none
 		sourceColumn: reserves_usd_bn
 
@@ -247,7 +296,7 @@ table Economy
 	column current_account_pct_gdp
 		dataType: double
 		formatString: 0.0
-		lineageTag: 724d5d80-461a-4105-8744-8c0e4add70a6
+		lineageTag: 805f8228-ed23-41c5-8a49-d11263532ec9
 		summarizeBy: none
 		sourceColumn: current_account_pct_gdp
 
@@ -256,7 +305,7 @@ table Economy
 	column population_m
 		dataType: double
 		formatString: #,0.0
-		lineageTag: 75f62a29-a2ad-431b-ba1e-d12dc085cdb7
+		lineageTag: 31678618-e1f8-44f6-b891-a459fd902a09
 		summarizeBy: none
 		sourceColumn: population_m
 
@@ -265,7 +314,7 @@ table Economy
 	column cpi_2010_100
 		dataType: double
 		formatString: #,0.0
-		lineageTag: 35cff0d4-b95c-4849-ac40-d5585598b9ad
+		lineageTag: 277488e2-e9dc-4641-a43c-c9dd9007ab8d
 		summarizeBy: none
 		sourceColumn: cpi_2010_100
 

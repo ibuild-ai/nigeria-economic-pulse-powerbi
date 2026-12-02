@@ -4,7 +4,7 @@
 
 ![Nigeria at a glance](images/economy-overview.png)
 
-📄 [Report as PDF](images/NigeriaEconomicPulse.pdf) · 📊 [Power BI file](NigeriaEconomicPulse.pbix) · 🗂️ [Power BI project source (PBIP)](powerbi/)
+📄 [Report pages as PDF](images/NigeriaEconomicPulse.pdf) · 🗂️ [Power BI project (open `powerbi/NigeriaEconomicPulse.pbip` in Power BI Desktop)](powerbi/)
 
 ## Key findings
 
@@ -16,6 +16,8 @@
 | **The diaspora is a steady lifeline** | Remittances held at **$17–24bn a year**, more stable than reserves or the exchange rate |
 | **Peers took different paths** | Kenya kept inflation near 4–5% and the shilling broadly stable. Ghana and Egypt went through similar currency crises and are recovering faster. |
 | **Power is still a constraint** | **62.5%** of Nigerians had access to electricity in 2024, up only 8 points in a decade |
+
+![Peer comparison](images/economy-peers.png)
 
 ## Pages
 

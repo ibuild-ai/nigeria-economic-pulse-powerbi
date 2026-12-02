@@ -1,7 +1,7 @@
-relationship 202da46c-ee70-44b8-b31b-77b524a6fac8
+relationship ca6092c5-2b9c-488b-8834-6e545409ccf9
 	fromColumn: Economy.country_code
 	toColumn: Countries.country_code
 
-relationship 2d4e0938-b049-42ea-882f-e2c9d7da54d2
+relationship 1b17bfab-c81c-4a3d-a112-a040642b0a33
 	fromColumn: Economy.year
 	toColumn: Years.year

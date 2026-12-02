@@ -1,11 +1,11 @@
 table Years
-	lineageTag: bf343ce8-3930-480b-9687-e04e7a85320f
+	lineageTag: 40d4569a-8f66-4252-a8f7-161eab2c4c63
 
 	column year
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 4c044356-ab73-4df9-bf97-2ab788040d73
+		lineageTag: f5bfb3fb-d76e-4e74-95b4-02470d96b4f2
 		summarizeBy: none
 		sourceColumn: year
 

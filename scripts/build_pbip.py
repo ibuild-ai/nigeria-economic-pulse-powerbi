@@ -60,6 +60,10 @@ RETURN CALCULATE([Electricity Access %], Countries[country_code] = "NGA", Years[
     M("Nigeria GDP Growth Series", "CALCULATE([GDP Growth %], Countries[country_code] = \"NGA\", REMOVEFILTERS(Countries))", "+0.0%;-0.0%", "Nigeria"),
     M("Nigeria Reserves Series", "CALCULATE([Reserves (US$ bn)], Countries[country_code] = \"NGA\", REMOVEFILTERS(Countries))", "$#,0.0bn", "Nigeria"),
     M("Nigeria Remittances Series", "CALCULATE([Remittances (US$ bn)], Countries[country_code] = \"NGA\", REMOVEFILTERS(Countries))", "$#,0.0bn", "Nigeria"),
+    *[M(f"{n} (Selected Year)", f"VAR y = MAX(Years[year])\nRETURN CALCULATE([{n}], Years[year] = y)", f, "Selected year")
+      for n, f in [("Inflation %", "0.0%"), ("GDP Growth %", "+0.0%;-0.0%"), ("GDP per Capita (US$)", "$#,0"),
+                   ("Currency Value vs 2015", "+0%;-0%"), ("Unemployment %", "0.0%"), ("Reserves (US$ bn)", "$#,0.0bn"),
+                   ("Current Account % GDP", "+0.0%;-0.0%")]],
     M("Nigeria GDP per Capita Series", "CALCULATE([GDP per Capita (US$)], Countries[country_code] = \"NGA\", REMOVEFILTERS(Countries))", "$#,0", "Nigeria"),
 ])
 countries = Table("Countries", "dim_country.csv", [
@@ -93,7 +97,7 @@ def card(x, y, measure, label, w=196, h=96):
 
 def line(x, y, w, h, measure, label, title, by_country=False, colour=GREEN):
     roles = {"Category": [(col("Years", "year"), "Year")], "Y": [(m(measure), label)]}
-    obj = {}
+    obj = {"categoryAxis": [{"properties": {"start": lit(2000), "end": lit(2025)}}]}
     if by_country:
         roles["Series"] = [(col("Countries", "country"), "Country")]
     else:
@@ -103,7 +107,8 @@ def line(x, y, w, h, measure, label, title, by_country=False, colour=GREEN):
 
 def column(x, y, w, h, measure, label, title, colour=NAVY):
     return V("clusteredColumnChart", x, y, w, h, roles={"Category": [(col("Years", "year"), "Year")], "Y": [(m(measure), label)]},
-             title=title, objects={"dataPoint": [{"properties": {"fill": color(colour)}}]})
+             title=title, objects={"dataPoint": [{"properties": {"fill": color(colour)}}],
+                                   "categoryAxis": [{"properties": {"start": lit(2000), "end": lit(2025)}}]})
 
 
 glance = Page("nigeria", "Nigeria at a glance", [
@@ -123,14 +128,16 @@ glance = Page("nigeria", "Nigeria at a glance", [
 ])
 
 peers = Page("peers", "Peer comparison", [
-    header("Nigeria vs African peers", "Ghana, Kenya, Egypt and South Africa · use the Year slicer for the table"),
+    header("Nigeria vs African peers", "Ghana, Kenya, Egypt and South Africa · pick a year for the scorecard"),
     year_slicer(),
     V("tableEx", 24, 92, 1232, 220, roles={"Values": [
         (col("Countries", "country"), "Country"), (col("Countries", "currency"), "Currency"),
-        (m("Inflation %"), "Inflation"), (m("GDP Growth %"), "GDP growth"), (m("GDP per Capita (US$)"), "GDP per person"),
-        (m("Currency Value vs 2015"), "Currency value vs 2015"), (m("Unemployment %"), "Unemployment"),
-        (m("Reserves (US$ bn)"), "Reserves"), (m("Current Account % GDP"), "Current account"),
-    ]}, title="Scorecard for the selected year"),
+        (m("Inflation % (Selected Year)"), "Inflation"), (m("GDP Growth % (Selected Year)"), "GDP growth"),
+        (m("GDP per Capita (US$) (Selected Year)"), "GDP per person"),
+        (m("Currency Value vs 2015 (Selected Year)"), "Currency value vs 2015"), (m("Unemployment % (Selected Year)"), "Unemployment"),
+        (m("Reserves (US$ bn) (Selected Year)"), "Reserves"), (m("Current Account % GDP (Selected Year)"), "Current account"),
+    ]}, title="Scorecard for the selected year (latest year if none selected)",
+      objects={"total": [{"properties": {"totals": lit(False)}}]}),
     line(24, 328, 616, 376, "Inflation %", "Inflation", "Inflation by country", by_country=True),
     line(656, 328, 600, 376, "GDP per Capita (US$)", "GDP per person", "GDP per person (current US$) by country", by_country=True),
 ])

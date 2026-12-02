@@ -1,11 +1,11 @@
 table Countries
-	lineageTag: bdd92382-1ffd-4b68-b143-673c89a6cbd9
+	lineageTag: 4b36aebd-5f4b-419f-a313-ec3011d5fcc7
 
 	column country_code
 		dataType: string
 		isKey
 		isHidden
-		lineageTag: 9a089795-fc6f-4463-8ec8-493c33723da9
+		lineageTag: da1f7ad8-6a33-433a-bfe3-5e0e5190c396
 		summarizeBy: none
 		sourceColumn: country_code
 
@@ -13,7 +13,7 @@ table Countries
 
 	column country
 		dataType: string
-		lineageTag: 21522fac-fea7-44f4-9950-a2dc943bc5dc
+		lineageTag: c96a1f20-bd5e-4617-b864-9d384f1db48b
 		summarizeBy: none
 		sourceColumn: country
 		sortByColumn: sort_order
@@ -22,7 +22,7 @@ table Countries
 
 	column region
 		dataType: string
-		lineageTag: 0aad08e5-6fbb-407d-a84a-c15b07ba6515
+		lineageTag: fe78cb19-0d73-4672-abe8-dcd368d51846
 		summarizeBy: none
 		sourceColumn: region
 
@@ -30,7 +30,7 @@ table Countries
 
 	column currency
 		dataType: string
-		lineageTag: b8fc0c9c-ea31-4070-abad-2cc07ae82859
+		lineageTag: f09638dc-40eb-4c84-94ae-86dbcac49108
 		summarizeBy: none
 		sourceColumn: currency
 
@@ -39,7 +39,7 @@ table Countries
 	column sort_order
 		dataType: int64
 		isHidden
-		lineageTag: 91119e41-6aae-401d-b92e-a18b6813d9e4
+		lineageTag: 57c41721-8795-4b14-9244-c4f8c16932e2
 		summarizeBy: none
 		sourceColumn: sort_order
 
