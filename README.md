@@ -44,4 +44,4 @@ Open `powerbi/NigeriaEconomicPulse.pbip` in Power BI Desktop.
 *Source: World Bank, World Development Indicators (CC BY 4.0). Exchange rates are official period averages. Parallel-market rates were higher before the 2023–24 unification.*
 
 ---
-Abduljaleel AbdulSamad · [Portfolio](https://ibuild-ai.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/ibuild-ai)
+Abduljaleel AbdulSamad · [Portfolio](https://ibuild-ai.github.io/data-portfolio/) · [LinkedIn](https://www.linkedin.com/in/ibuild-ai)
